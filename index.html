@@ -231,6 +231,19 @@
   .bw-hero__intro { font-size: 17px; }
 }
 @media (max-width: 640px) { .bw-pay__sum { flex-direction: column; align-items: flex-start; gap: 8px; } }
+
+/* v5: fotogalerij bij het programma */
+.bw-galerij { margin-top: 56px; }
+.bw-galerij__kop { font-family: var(--cb-font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cb-ink-60); margin: 0 0 16px; }
+.bw-galerij__rij { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.bw-galerij figure { margin: 0; position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; }
+.bw-galerij img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bw-galerij figcaption { position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--cb-paper); border-radius: 10px; padding: 6px 10px; font-size: 13px; line-height: 1.25; }
+@media (max-width: 980px) { .bw-galerij__rij { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) {
+  .bw-galerij__rij { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 6px; }
+  .bw-galerij figure { flex: 0 0 62%; scroll-snap-align: start; }
+}
 </style>
 <script>window.CB_BETAALLINK = '';</script>
 </head><body class="home page"><a class="cb-skip-link" href="#cb-main">Spring naar hoofdinhoud</a><nav class="cb-nav" data-cb-nav><div class="cb-nav__inner"><a href="https://commonbase.nl/" class="cb-brand"><img class="cb-brand__mark" src="img/commonbase-mark.png" alt="" width="300" height="166" decoding="async">CommonBase</a><div class="cb-nav__links"><a href="https://commonbase.nl/ai-voor-adviesbureaus/">Adviesbureaus</a><a href="https://commonbase.nl/ai-voor-bouw-en-installatie/">Bouw &amp; installatie</a><a href="https://commonbase.nl/ai-voor-it-partners/">IT-partners</a><a href="https://commonbase.nl/kennisbank/">Kennisbank</a><a href="https://commonbase.nl/prijzen/">Prijzen</a><a href="https://commonbase.nl/over-ons/">Over ons</a><a href="https://commonbase.nl/contact/">Contact</a></div><div class="cb-nav__cta cb-nav__ctas"><a href="#aanmelden" data-boek class="cb-btn cb-btn--ink cb-btn--sm cb-lp-cta-contact">Plek reserveren</a></div><button type="button" class="cb-nav__burger" aria-label="Menu" aria-expanded="false" data-cb-nav-toggle><span></span><span></span><span></span></button></div><div class="cb-nav__sheet" data-cb-nav-sheet><a href="https://commonbase.nl/ai-voor-adviesbureaus/">Adviesbureaus</a><a href="https://commonbase.nl/ai-voor-bouw-en-installatie/">Bouw &amp; installatie</a><a href="https://commonbase.nl/ai-voor-it-partners/">IT-partners</a><a href="https://commonbase.nl/kennisbank/">Kennisbank</a><a href="https://commonbase.nl/prijzen/">Prijzen</a><a href="https://commonbase.nl/over-ons/">Over ons</a><a href="https://commonbase.nl/contact/">Contact</a><a href="#aanmelden" data-boek class="cb-btn cb-btn--ink">Plek reserveren &rarr;</a></div></nav><script>
@@ -301,9 +314,9 @@
       <p class="bw-hero__note"><span class="bw-dot"></span>De eerste aanmeldingen zijn binnen. Met je betaling staat je plek vast.</p>
     </div>
     <div class="cb-page-hero__layers cb-page-hero__layers--3 bw-hero__photos">
-      <figure class="cb-page-hero__layer l1" data-depth="18"><img src="foto/hero-1.webp" alt="Deelnemers rond de tafel tijdens een sessie van CommonBase" width="1600" height="1067" fetchpriority="high" decoding="async" /></figure>
-      <figure class="cb-page-hero__layer l2" data-depth="34"><img src="foto/hero-2.webp" alt="Een deelnemer laat zien wat hij gebouwd heeft" width="1200" height="900" decoding="async" /></figure>
-      <figure class="cb-page-hero__layer l3" data-depth="10"><img src="foto/hero-3.webp" alt="Begeleider van CommonBase aan het woord" width="1200" height="800" decoding="async" /></figure>
+      <figure class="cb-page-hero__layer l1" data-depth="18"><img src="foto/hero-1.webp" alt="Deelnemers bouwen aan een lange tafel met laptops" width="1600" height="1066" fetchpriority="high" decoding="async" /></figure>
+      <figure class="cb-page-hero__layer l2" data-depth="34"><img src="foto/hero-2.webp" alt="Een begeleider helpt een deelnemer aan zijn laptop" width="1200" height="900" decoding="async" /></figure>
+      <figure class="cb-page-hero__layer l3" data-depth="10"><img src="foto/hero-3.webp" alt="Deelnemers lachen aan tafel" width="1200" height="800" decoding="async" /></figure>
     </div>
   </div>
 </section>
@@ -388,7 +401,7 @@
         <h2 class="bw-title">Twee losse dagen, <em>in twee verschillende weken.</em></h2>
         <p class="bw-lead">Zo loopt het werk op de zaak gewoon door. En tussen de dagen test je alles in je eigen werk, zodat je op dag 2 verder bouwt met wat je echt tegenkwam.</p>
       </div>
-      <figure class="bw-photo bw-photo--prog"><img src="foto/sessie-1.webp" alt="Een deelnemer bouwt buiten op haar laptop" width="1200" height="900" loading="lazy" decoding="async" /></figure>
+      <figure class="bw-photo bw-photo--prog"><img src="foto/sessie-1.webp" alt="Een begeleider legt iets uit aan de groep" width="1200" height="900" loading="lazy" decoding="async" /></figure>
     </div>
     <ol class="bw-agenda">
       <li>
@@ -425,13 +438,25 @@
         <li><b>Co-work</b><span>AI die taken uitvoert in je mail, documenten en eigen programma's.</span></li>
       </ol>
     </div>
+    <div class="bw-galerij">
+      <p class="bw-galerij__kop">Zo zag het eruit bij eerdere sessies</p>
+      <div class="bw-galerij__rij">
+        <figure><img src="foto/galerij-1.webp" alt="Buitenlocatie met tent tussen de bomen" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Weg van kantoor</figcaption></figure>
+        <figure><img src="foto/galerij-4.webp" alt="Een deelnemer werkt op haar laptop" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Zelf bouwen</figcaption></figure>
+        <figure><img src="foto/galerij-5.webp" alt="Een begeleider legt iets uit" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Uitleg als het nodig is</figcaption></figure>
+        <figure><img src="foto/galerij-3.webp" alt="Deelnemers in een kring rond het vuur" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Samen bespreken</figcaption></figure>
+        <figure><img src="foto/galerij-6.webp" alt="Eten op de barbecue" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Samen eten</figcaption></figure>
+        <figure><img src="foto/galerij-2.webp" alt="Handdruk bij de afsluiting" width="900" height="1126" loading="lazy" decoding="async" /><figcaption>Iets dat werkt</figcaption></figure>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <section class="cb-section cb-section--blok bw-sec">
   <div class="cb-wrap bw-split bw-split--tafel">
     <figure class="bw-photo bw-photo--tafel">
-      <img src="foto/sessie-2.webp" alt="Deelnemers applaudisseren na een presentatie" width="1400" height="934" loading="lazy" decoding="async" />
+      <img src="foto/sessie-2.webp" alt="Deelnemers schrijven hun takenlijst aan een ronde tafel" width="1400" height="934" loading="lazy" decoding="async" />
       <figcaption><b>10</b><span>plekken per editie</span></figcaption>
     </figure>
     <div>
@@ -559,6 +584,7 @@
       <details open><summary>Moet ik technische kennis hebben?</summary><p>Nee. Je bouwt in gewone taal, aan je eigen werk, en wij zitten ernaast. Wie een offerte kan lezen, kan dit leren.</p></details>
       <details><summary>Werkt het met onze software?</summary><p>Dat testen we vooraf samen, via import en export of direct in het programma. Lukt de koppeling nog niet goed genoeg, dan schuif je door naar een latere editie.</p></details>
       <details><summary>Wat gebeurt er met onze tekeningen, prijslijsten en klantgegevens?</summary><p>We werken alleen met betaalde accounts, met heldere afspraken over wat er wel en niet in mag. Jullie gegevens trainen nooit externe modellen.</p></details>
+      <details><summary>We werken nog veel op papier en hebben net nieuwe software. Is dit te vroeg?</summary><p>Nee, dan is dit juist een goed moment. Je hoeft niets van AI te weten. We beginnen bij hoe jullie nu werken en bij het pakket dat je al hebt, en bouwen alleen wat je echt scheelt, zoals een geschreven werkbon die vanzelf in je pakket komt. Bij het bouwen zit er iemand naast je.</p></details>
       <details><summary>Kan ik met een collega komen?</summary><p>Ja, en dat werkt goed. De prijs is per persoon en iedereen bouwt aan zijn eigen taken.</p></details>
       <details><summary>Waarom twee losse dagen?</summary><p>Twee dagen achter elkaar weg is in de bouw lastig. Zo mis je één dag per week, en test je tussendoor in je echte werk wat je bouwde.</p></details>
       <details><summary>Zit ik naast een concurrent?</summary><p>Iedereen komt uit bouw of installatie, dus dat kan. Je bouwt aan je eigen werk en bepaalt zelf wat je deelt. Twijfel je, laat het ons weten.</p></details>
